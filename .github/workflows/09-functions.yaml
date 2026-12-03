@@ -8,7 +8,7 @@ jobs:
               run: echo "${{ github.event.pull_request.title }}"
             - name: Print PR labels
               run: |
-                cat EOF <<
+                cat << EOF
                 ${{ toJson(github.event.pull_request.labels) }}
                 EOF
             - name: Bug step
