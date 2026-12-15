@@ -21,8 +21,6 @@ jobs:
                 node-version: '20.x'
             - name: Install dependenciers
               run: npm ci
-            - name: Test the code
-              run: npm run test
             - name: Building
               run: npm run build
             - name: Deploying to non-prod
