@@ -6,6 +6,13 @@ on:
                 type: boolean
                 default: true
                 description: 'Whether to execute cache step'
+            node-version:
+                type: choice
+                options:
+                    - 24.x
+                    - 26.x
+                default: 24.x
+                description: Node version
 jobs:
     build:
         runs-on: ubuntu-latest
@@ -18,7 +25,7 @@ jobs:
             - name: Setup Node
               uses: actions/setup-node@v3
               with:
-                node-version: '20.x'
+                node-version: ${{ inputs.node-version }}
             - name: Install dependenciers
               run: npm ci
             - name: Building
